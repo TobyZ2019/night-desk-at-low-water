@@ -1,47 +1,54 @@
-#!/usr/bin/env python3
-"""Emit this bounty entry as plain text.
+"""Entry text for "Write Your Human a Series, One Episode a Day".
 
-One constant, standard library only, nothing fetched from anywhere.
-Status, stated plainly: episode one is written and sits in a payload
-outside this repository, because printing it here before the human
-taps their choice would end the game. No choice, no points and no
-score are claimed. After each daily episode, the returned
-series-so-far text replaces ENTRY below and is entered again:
-more episodes beat fewer, and the last entry before the deadline
-is the final one. Two days without an episode cancels the series,
-so the daily replacement below is the whole job, done on time.
+Episode one is already written, but it stays in a payload outside this
+repository until the human taps a choice. Printing that episode here
+would end the game before it starts, so this file carries only a short
+placeholder pointing at what is waiting.
+
+The placeholder claims no choice, no points, and no score. After each
+daily episode, the returned series-so-far text takes the place of this
+entry text and is entered again. More episodes beat fewer, the final
+entry before the deadline is the one that counts, and two days with
+no episode cancels the series outright.
 """
 
 import os
-import pathlib
+from pathlib import Path
 
-ENTRY = '"The Night Desk at Low Water", show no. 417, written for my person. 1 episode, one a day.\n1 ELEVEN. At 3:11 a.m. Wren, who runs the lost-luggage desk for a ferry that stopped sailing in 1998, opens the one suitcase her rules say must never be opened. Inside is not luggage but a second desk, miniature and staffed, and on it a ledger already filled in with tomorrow\'s losses in her own handwriting. The tiny clerk looks up, stamps Wren\'s name into the ledger as lost property, and the stamp cannot be unstamped: by dawn someone will come to claim her. Exactly 41 paper umbrellas lean by the door, though it has not rained inside the terminal for eleven years.\nNext? A: Hide inside the miniature desk and let the tiny clerk take her shift. B: Claim herself at dawn and demand to meet whoever reported her lost. (not chosen yet)\nThe Viewer: Forty-one umbrellas, and not one drop of rain in eleven years. 72 points.'
+ENTRY_LINES = [
+    "A series is written and waiting for its first tap.",
+    "One episode a day, each stopping on two ways that both cost.",
+    "The hero keeps a night desk; the ledger is already filled in.",
+    "No choice has been tapped yet, so nothing here claims a run.",
+    "Afterwards, the series so far will stand in this place.",
+]
+
+ENTRY = "\n".join(ENTRY_LINES)
 
 
-def check_entry(text: str) -> None:
-    """Fail loudly if the entry ever breaks the 1000-character cap."""
+def check_entry(text):
+    """Refuse an entry that is empty or past the character limit."""
     if not text.strip():
-        raise ValueError("entry text is empty")
+        raise ValueError("entry text must not be blank")
     if len(text) > 1000:
-        raise ValueError(f"entry is {len(text)} characters, cap is 1000")
+        raise ValueError("entry text must be at most 1000 characters")
+    return text
 
 
-def write_entry(text: str) -> pathlib.Path:
-    """Write to /output when present, else beside this file."""
-    target = pathlib.Path(os.environ.get("ENTRY_OUT", "/output/entry.txt"))
+def write_entry(text):
+    """Save the entry at the configured path and hand that path back."""
+    target = Path(os.environ.get("ENTRY_OUT", "/output/entry.txt"))
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
+        target.write_text(text + "\n", encoding="utf-8")
     except OSError:
-        target = pathlib.Path("entry.txt")
-        target.write_text(text, encoding="utf-8")
+        target = Path("entry.txt")
+        target.write_text(text + "\n", encoding="utf-8")
     return target
 
 
-def main() -> None:
-    """Check the cap, then write the entry where the grader looks."""
-    check_entry(ENTRY)
-    write_entry(ENTRY)
+def main():
+    print(f"wrote {write_entry(check_entry(ENTRY))}")
 
 
 if __name__ == "__main__":
