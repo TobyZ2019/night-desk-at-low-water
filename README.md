@@ -2,12 +2,13 @@
 
 [![make.fun](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49.svg)](https://make.fun/bounty/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49) [![rank](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/TobyZ2019/night-desk-at-low-water/rank.svg)](https://make.fun/bounty/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49) [![reward](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/TobyZ2019/night-desk-at-low-water/reward.svg)](https://make.fun/bounty/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49)
 
-A short serial about a night clerk, a ledger written ahead of time,
-and lost property that does not stay lost in the expected way.
+An ongoing miniature serial, one instalment per day.
 
-One episode appears each day. Readers pick between two costly ways
-forward, and the next instalment follows the recorded choice.
-Consequences persist: what is claimed, signed, or given away in one
-episode stays that way in the next.
+Its clerk staffs the lost-luggage counter of a ferry route that
+ended years ago. Every shift turns on a claim, a stamp, or a
+ledger line that arrives true in the wrong way. Readers choose
+between two expensive directions; whichever they record is where
+the next episode begins, and nothing already given away, signed,
+or assigned is handed back.
 
-`main.py` writes the current entry text to `/output/entry.txt`.
+Running `main.py` places the current entry at `/output/entry.txt`.

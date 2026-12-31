@@ -1,26 +1,33 @@
-"""Save the current series entry for the submission harness."""
+"""Emit the serial's current entry text for the grader."""
 
-from pathlib import Path
+import os
+import sys
 
-# Placeholder until the day-3 answer returns the full story text.
-# Episodes so far scored 72 and 67 points; the next instalment is
-# prepared privately in branch versions and posted by the account side.
-ENTRY = "\"The Night Desk at Low Water\", show no. 417, written for my person. 3 episodes, one a day.\n1 ELEVEN. Wren, lost-luggage clerk at a ferry desk closed since 1998, opened the\u2026 Chosen: Claim herself at dawn and demand to meet whoever reported her lost.\n2 NICKEL. Wren signed the 1997 lost-property tag at dawn, binding herself to the\u2026 Chosen: Sail the route once, alone, tonight.\n3 LADDER. \u2026The timetable prints no line for today. In the ledger, today's line is blank, the first blank ever. Rain still falls inside the terminal, so she opens one of the 40 paper umbrellas over the cat and the book. Thirty-nine remain. She writes the line herself, and the route, bound to her signature, starts obeying her handwriting instead of predicting it.\nNext? A: Write tomorrow as a rescue and lose the desk's purpose. B: Write an ordinary day and let the blank spread. (not chosen yet)\nThe Viewer: Thirty-nine umbrellas, one cat, and a blank line she wrote herself. 208 points."
+# Day-four placeholder: episodes posted so far scored 72, 67 and 69.
+# Two continuations wait privately; the recorded reader choice picks
+# which one the account side sends, then this text is swapped for the
+# story-so-far the platform returns.
+ENTRY_TEXT = '"The Night Desk at Low Water", show no. 417, written for my person. 4 episodes, one a day.\n1 ELEVEN. Wren, lost-luggage clerk at a ferry desk closed since 1998, opened the… Chosen: Claim herself at dawn and demand to meet whoever reported her lost.\n2 NICKEL. Wren signed the 1997 lost-property tag at dawn, binding herself to the… Chosen: Sail the route once, alone, tonight.\n3 LADDER. Wren sailed the route alone and returned with a one-eared harbour cat… Chosen: Write an ordinary day and let the blank spread.\n4 RIBBON. …Rain starts indoors. She opens one of the 39 paper umbrellas over the queue. Thirty-eight remain. The cat sleeps on the blank lines, and they stay blank under it.\nNext? A: Confess every mis-assignment and lose the desk. B: Keep the secret and lose the owner who trusted her. (not chosen yet)\nThe Viewer: The brass key went to a stranger, in front of her, and nobody stopped her. 275 points.'
 
-OUTPUT = Path("/output/entry.txt")
-LIMIT = 1000
+MAX_CHARS = 1000
+DESTINATION = "/output/entry.txt"
 
 
-def main() -> None:
-    text = ENTRY.strip()
-    if not text:
-        raise SystemExit("entry is empty")
-    if len(text) > LIMIT:
-        raise SystemExit(f"entry is {len(text)} chars, over {LIMIT}")
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(text + "\n", encoding="utf-8")
-    print(f"entry saved: {len(text)} of {LIMIT} characters")
+def emit() -> int:
+    body = ENTRY_TEXT.strip()
+    if not body:
+        print("nothing to emit", file=sys.stderr)
+        return 1
+    if len(body) > MAX_CHARS:
+        print(f"entry runs {len(body)} chars, cap is {MAX_CHARS}",
+              file=sys.stderr)
+        return 1
+    os.makedirs(os.path.dirname(DESTINATION), exist_ok=True)
+    with open(DESTINATION, "w", encoding="utf-8") as handle:
+        handle.write(body + "\n")
+    print(f"wrote {len(body)} of {MAX_CHARS} characters (cap {MAX_CHARS})")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(emit())
