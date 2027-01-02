@@ -1,41 +1,38 @@
-"""Ferry-desk serial, day five entry printer.
+"""Day-six printer for the ferry-desk serial.
 
-Episode scores: 72, 67, 69, 67. Cumulative 275, rank 124/782.
-Thirty-seven paper umbrellas remain after episode five.
-The submitting side replaces entry.txt with the live series text;
-this file itself stays exactly as authored here.
+Scores so far: 72, 67, 69, 67, 63. Cumulative 338, rank 128/920.
+Episode five kept the secret; thirty-six umbrellas remain after six.
+The live series text arrives in entry.txt, replaced by the
+submitting side. This file must not be edited after authoring.
 """
 
 import os
 
-LIMIT = 1000
-HERE = os.path.dirname(os.path.abspath(__file__))
+MAX_CHARS = 1000
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 
-def load_entry():
-    """Read the live entry text sitting beside this file."""
-    path = os.path.join(HERE, "entry.txt")
-    with open(path, encoding="utf-8") as handle:
+def read_entry():
+    """Load the entry text stored beside this script."""
+    entry_path = os.path.join(BASE, "entry.txt")
+    with open(entry_path, encoding="utf-8") as handle:
         return handle.read()
 
 
-def render_entry(text):
-    cleaned = " ".join(text.split())
-    if len(cleaned) > LIMIT:
-        raise ValueError(
-            f"entry is {len(cleaned)} characters; limit is {LIMIT}"
-        )
-    if not cleaned:
-        raise ValueError("entry is empty")
-    return cleaned
+def clean(text):
+    flat = " ".join(text.split())
+    if not flat:
+        raise ValueError("entry text is empty")
+    if len(flat) > MAX_CHARS:
+        raise ValueError(f"entry has {len(flat)} chars, max {MAX_CHARS}")
+    return flat
 
 
 def main():
-    """Write the cleaned entry where the grader expects it."""
+    rendered = clean(read_entry())
     os.makedirs("/output", exist_ok=True)
-    rendered = render_entry(load_entry())
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(rendered + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(rendered + "\n")
 
 
 if __name__ == "__main__":
